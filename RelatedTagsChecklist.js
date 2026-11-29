@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Related Tags Checklist
 // @namespace    http://tampermonkey.net/
-// @version      0.1.1
+// @version      0.1.2
 // @description  Adds customizable checklist to quick tags
 // @author       Waydence
 // @match        https://e621.net/posts/*
@@ -216,7 +216,7 @@ function BuildRelItems(sectConf){
 
    if (sectConf.rad) relItems.curSectTags.set.add(confItm);
 
-   if (!curTags[confItm]) curTags[confItm] = {'elms': [], 're_test': new RegExp(`(?<!\\S)${RegExp.escape(confItm)}(?!\\S)`), 're_remove': new RegExp(` *(?<!\\S)${confItm}(?!\\S) *`, 'g')};
+   if (!curTags[confItm]) curTags[confItm] = {'elms': [], 're_test': new RegExp(`(?<!\\S)${RegExp.escape(confItm)}(?!\\S)`), 're_remove': new RegExp(` *(?<!\\S)${RegExp.escape(confItm)}(?!\\S) *`, 'g')};
    curTags[confItm].elms.push(tagToggle);
 
    relItem.append(tagToggle);
